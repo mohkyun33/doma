@@ -1,6 +1,6 @@
 // 공통 헤더/푸터/카드 렌더링. 각 페이지는 <body data-root="../" data-page="apt"> 만 지정하면 됩니다.
 (function () {
-  // ▼ 매물접수 주소: 따옴표 안에 붙여넣으세요. 비워 두면 그 버튼은 숨겨집니다.
+  // ▼ 매물접수 주소: 도마뜰 부동산 주소를 따옴표 안에 붙여넣으세요. 비어 있는 동안에는 문자 접수로 연결됩니다.
   var TALK_URL  = "";   // 네이버 톡톡
   var KAKAO_URL = "";   // 카카오 오픈채팅
   var S = window.SITE, C = window.CATEGORIES;
@@ -13,7 +13,8 @@
       (c.external ? ' target="_blank" rel="noopener"' : "") + ">" + c.title + "</a>";
   }
   function chip(url, cls, text, name) {
-    return url ? '<a class="chip ' + cls + '" href="' + url + '" target="_blank" rel="noopener" aria-label="' + name + '로 매물접수">💬 ' + text + "</a>" : "";
+    var link = url ? 'href="' + url + '" target="_blank" rel="noopener"' : 'href="sms:' + S.phone + '" data-sms';
+    return '<a class="chip ' + cls + '" ' + link + ' aria-label="' + name + '로 매물접수">💬 ' + text + "</a>";
   }
   var ask = chip(TALK_URL, "talk", "톡톡", "네이버 톡톡") + chip(KAKAO_URL, "kakao", "카톡", "카카오 오픈채팅");
   if (ask) ask = '<div class="ask"><span>매물접수</span>' + ask + "</div>";
@@ -23,6 +24,14 @@
     '<nav>' + C.map(function (c) { return link(c, "nav-i"); }).join("") + "</nav>" +
     ask +
     '<a class="call" href="tel:' + S.phone + '" aria-label="전화 ' + S.phone + '">📞<span class="num"> ' + S.phone + "</span></a></div>";
+  // 주소 등록 전: 문자를 보낼 수 없는 PC에서는 안내창을 띄움
+  document.querySelectorAll("[data-sms]").forEach(function (e) {
+    e.addEventListener("click", function (ev) {
+      if (!window.matchMedia("(pointer: coarse)").matches) {
+        ev.preventDefault(); alert("온라인 접수는 준비 중입니다. " + S.phone + " 으로 전화나 문자 주세요.");
+      }
+    });
+  });
   var f = document.getElementById("site-footer");
   if (f) f.innerHTML =
     "<p><b>" + S.office + "</b> | 대표 공인중개사: " + S.ceo + " | 등록번호: " + (S.license || "(확인 후 입력)") + "</p>" +
