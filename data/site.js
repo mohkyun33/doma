@@ -26,7 +26,7 @@ window.CATEGORIES = [
     { id: "apt",      icon: "🏢", title: "아파트 전월세/매매", tag: "임대·매매", desc: "도마동 아파트 전세·월세·매매 상담",
     url: "apt/", status: "active" },
   { id: "shop",     icon: "🏪", title: "상가 임대",       tag: "임대", desc: "도마동 상가 매물 지도·평형별 검색",
-    url: "shop/", status: "soon" },
+    url: "shop/", status: "active" },
   { id: "oneroom",  icon: "🛏️", title: "원투룸 임대",     tag: "임대", desc: "도마동 원룸·투룸 임대 매물",
     url: "oneroom/", status: "soon" },
     { id: "land",     icon: "🌱", title: "토지",            tag: "매매·임대", desc: "대전 토지 매물",
