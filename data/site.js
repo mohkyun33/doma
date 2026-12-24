@@ -19,11 +19,11 @@ window.SITE = {
 // status: "active"(클릭 가능) | "soon"(준비중, 클릭 불가)
 // external: true 이면 새 탭으로 열림
 window.CATEGORIES = [
-   { id: "presale",  icon: "📝", title: "분양권",           tag: "매매", desc: "도마·변동 아파트 분양권 전매, 단지명별 검색",
-    url: "presale/", status: "active" },
-   { id: "redev",    icon: "🏗️", title: "재개발",          tag: "매매", desc: "재개발 구역 조합원 입주권·권리가액·프리미엄 안내",
+    { id: "redev",    icon: "🏗️", title: "재개발",          tag: "매매", desc: "재개발 구역 조합원 입주권·권리가액·프리미엄 안내",
     url: "redevelopment/", status: "active" },
-  { id: "apt",      icon: "🏢", title: "아파트 전월세/매매", tag: "임대·매매", desc: "도마동 아파트 전세·월세·매매 상담",
+  { id: "presale",  icon: "📝", title: "분양권",           tag: "매매", desc: "도마·변동 아파트 분양권 전매, 단지명별 검색",
+    url: "presale/", status: "active" },
+    { id: "apt",      icon: "🏢", title: "아파트 전월세/매매", tag: "임대·매매", desc: "도마동 아파트 전세·월세·매매 상담",
     url: "apt/", status: "active" },
   { id: "shop",     icon: "🏪", title: "상가 임대",       tag: "임대", desc: "도마동 상가 매물 지도·평형별 검색",
     url: "shop/", status: "soon" },
